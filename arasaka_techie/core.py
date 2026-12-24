@@ -35,6 +35,21 @@ VERSION = "1.3.1"
 HOME = Path.home()
 
 
+def save_text(path: Path, text: str):
+    """Grava ao lado e so entao troca: se o PC desligar no meio, o arquivo antigo continua inteiro."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    try:
+        os.replace(tmp, path)
+    except PermissionError:              # Windows: outro programa esta lendo o arquivo neste instante
+        path.write_text(text, encoding="utf-8")
+        tmp.unlink(missing_ok=True)
+
+
 def _config_home() -> Path:
     """Configuracoes: %APPDATA% no Windows, ~/.config (XDG) no Linux. Com a pasta pessoal trocada (testes), fica nela."""
     if sys.platform == "win32" and HOME == Path.home():
@@ -832,8 +847,7 @@ def report(b: dict, d: DB | None = None) -> str:
 
 # ================================================================ salvar
 def save_build(b: dict, path: Path = BUILD_FILE):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
+    save_text(path, json.dumps(b, ensure_ascii=False, indent=1))
 
 
 def load_build(path: Path = BUILD_FILE, d: DB | None = None) -> dict:
