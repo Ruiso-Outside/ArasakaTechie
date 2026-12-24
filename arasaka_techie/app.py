@@ -759,7 +759,8 @@ class PricesPage(Page):
         clear(self.total)
         st = self.win.price_state
         self.status.setText({"carregando": "Buscando preços no servidor...",
-                             "offline": "Sem conexão com o servidor de preços" + (" · mostrando o último cache." if idx else ": ainda não há preços salvos."),
+                             "offline": "O servidor de preços não respondeu" + (f" · mostrando os preços de {self.win.price_updated or 'antes'}." if idx else
+                                        ". Montagem, compatibilidade e simulador funcionam sem ele; os preços aparecem quando ele voltar."),
                              "ok": f"Preços do coletor piphin.online · atualizado {self.win.price_updated or '—'} · uma coleta por dia nas lojas parceiras."}.get(st, ""))
         total, missing = prices.build_total(b["parts"], idx)
         self.total.addWidget(stat("Total da montagem", prices.brl(total) if total else "—", sub="somando o menor preço de cada peça"))
