@@ -1,5 +1,5 @@
 """
-Bancada: interface (PySide6 / Qt 6): montagem, desempenho, airflow, upgrade e relatorio.
+Montagem de PC: interface (PySide6 / Qt 6): montagem, desempenho, airflow, upgrade e relatorio.
 """
 from __future__ import annotations
 
@@ -17,26 +17,26 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox,
 
 from . import core, fx, hw, prices
 from .core import APP_NAME, CAT_NAME, CATS, POS_NAME, VERSION
-from .kit import (ACCENT, BG0, BG2, BG3, ERR, FG, INFO, LINE, MUTED, OK, SOFT, WARN, Page, Panel, SidebarBrand,
+from .kit import (ACCENT, ACCENT_HI, BG0, BG2, BG3, ERR, FG, INFO, LINE, MUTED, OK, SOFT, WARN, Page, Panel, SidebarBrand,
                   button, fade, font, label, load_fonts, qss, sized, stylesheet, toast_style)
 
 EXTRA_QSS = qss("""
-QPlainTextEdit#report { background: #0c2630; border: 1px solid #295864; color: #c0d3ce; font-family: monospace; font-size: 13px; padding: 10px; border-radius: 14px; }
-QLabel#warn { color: #f4e06a; font-weight: 700; }
-QLabel#ok { color: #7edca8; font-weight: 700; }
+QPlainTextEdit#report { background: #07070f; border: 1px solid #24243b; color: #a9aabd; font-family: monospace; font-size: 13px; padding: 10px; border-radius: 6px; }
+QLabel#warn { color: #e6b455; font-weight: 700; }
+QLabel#ok { color: #45c48a; font-weight: 700; }
 QLabel#big { font-size: 30px; font-weight: 700; }
-QPushButton#step { text-align: left; padding: 7px 11px; font-size: 14px; color: #c0d3ce; background: #163a46; border: 1px solid #1d4753; border-radius: 12px; }
-QPushButton#step[done="true"] { color: #fbf1df; border-color: #5d8890; }
-QPushButton#step:checked { color: #fbf1df; background: @accent-soft; border-color: @accent; }
-QFrame#opt { background: #163a46; border: 1px solid #1d4753; border-radius: 16px; }
-QFrame#opt:hover { border-color: @accent; background: #1d4753; }
-QFrame#opt[chosen="true"] { border: 1px solid #7edca8; background: #17443f; }
-QFrame#opt[bad="true"] { background: #102f3a; }
+QPushButton#step { text-align: left; padding: 7px 11px; font-size: 14px; color: #a9aabd; background: #121223; border: 1px solid #19192d; border-radius: 6px; }
+QPushButton#step[done="true"] { color: #f1f1f6; border-color: #6a6b84; }
+QPushButton#step:checked { color: #f1f1f6; background: @accent-soft; border-color: @accent; }
+QFrame#opt { background: #121223; border: 1px solid #19192d; border-radius: 6px; }
+QFrame#opt:hover { border-color: @accent; background: #19192d; }
+QFrame#opt[chosen="true"] { border: 1px solid #45c48a; background: #12281f; }
+QFrame#opt[bad="true"] { background: #0c0c1a; }
 """)
 LEVEL_COLOR = {"erro": fade(ERR, .6), "aviso": fade(WARN, .5), "info": LINE}
 LEVEL_TXT = {"erro": "Incompatível", "aviso": "Atenção", "info": "Info"}
 INTAKE, EXHAUST = INFO, QColor("#ffb454")   # ar frio entrando, ar quente saindo
-OFF = QColor("#5d8890")
+OFF = QColor("#6a6b84")
 DISCLAIMER = "ESTIMATIVA · modelo simples a partir de pontuações relativas, não é medição. Use para comparar montagens, não como número exato."
 
 
@@ -66,7 +66,7 @@ def part_label(cat: str, p: dict) -> str:
 
 
 def issue_card(i: dict) -> Panel:
-    c = Panel(radius=14)
+    c = Panel(radius=8)
     c.set_border(LEVEL_COLOR[i["level"]])
     lay = QHBoxLayout(c)
     lay.setContentsMargins(16, 10, 16, 10)
@@ -78,7 +78,7 @@ def issue_card(i: dict) -> Panel:
 
 
 def stat(title: str, value: str, obj: str | None = None, sub: str = "") -> Panel:
-    c = Panel(radius=14)
+    c = Panel(radius=8)
     lay = QVBoxLayout(c)
     lay.setContentsMargins(16, 10, 16, 12)
     lay.setSpacing(2)
@@ -92,7 +92,7 @@ def stat(title: str, value: str, obj: str | None = None, sub: str = "") -> Panel
 
 def banner() -> QLabel:
     lb = label(DISCLAIMER, "warn", 14, True, wrap=True)
-    lb.setStyleSheet("border: 1px solid #6b7550; background: #1b3f45; border-radius: 14px; padding: 9px 14px; color: #f4e06a;")
+    lb.setStyleSheet("border: 1px solid #4d4326; background: #121223; border-radius: 6px; padding: 9px 14px; color: #e6b455;")
     return lb
 
 
@@ -179,7 +179,7 @@ class CaseDiagram(QWidget):
             gl = bw * min(0.92, gpu["length"] / case["gpu_max"] * 0.9)
             gr = QRectF(x0 + bw - 12 - gl, mb.y() + mb.height() * 0.58, gl, 26)
             p.setBrush(LINE)
-            p.setPen(QPen(ACCENT, 1))
+            p.setPen(QPen(ACCENT_HI, 1))
             p.drawRoundedRect(gr, 6, 6)
             if air["gpu"] is not None:
                 p.setPen(FG)
@@ -374,7 +374,7 @@ class Thumb(QWidget):
         c = self.cat
         if c == "cpu":
             p.drawRect(18, 18, 28, 28)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawRect(25, 25, 14, 14)
             p.setPen(pen)
             for i in range(4):
@@ -384,11 +384,11 @@ class Thumb(QWidget):
             p.drawRect(6, 20, 52, 22)
             p.drawEllipse(QPointF(22, 31), 8, 8)
             p.drawEllipse(QPointF(42, 31), 8, 8)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawLine(14, 46, 40, 46)
         elif c == "ram":
             p.drawRect(6, 24, 52, 16)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             for i in range(5):
                 p.drawRect(10 + i * 9, 28, 6, 8)
             p.setPen(pen)
@@ -396,7 +396,7 @@ class Thumb(QWidget):
                 p.drawLine(9 + i * 5, 40, 9 + i * 5, 44)
         elif c == "mobo":
             p.drawRect(10, 8, 44, 48)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawRect(18, 14, 14, 14)
             p.setPen(pen)
             p.drawLine(38, 12, 38, 30)
@@ -405,31 +405,31 @@ class Thumb(QWidget):
             p.drawLine(16, 46, 48, 46)
         elif c == "storage":
             p.drawRect(8, 22, 48, 20)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawRect(12, 27, 14, 10)
             p.setPen(pen)
             p.drawEllipse(QPointF(48, 32), 3, 3)
         elif c == "psu":
             p.drawRect(10, 14, 44, 36)
             p.drawEllipse(QPointF(32, 32), 12, 12)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawLine(26, 32, 38, 32)
             p.drawLine(32, 26, 32, 38)
         elif c == "case":
             p.drawRect(18, 6, 28, 52)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             p.drawEllipse(QPointF(32, 22), 7, 7)
             p.drawEllipse(QPointF(32, 40), 7, 7)
         else:
             p.drawEllipse(QPointF(32, 32), 18, 18)
-            p.setPen(QPen(ACCENT, 2))
+            p.setPen(QPen(ACCENT_HI, 2))
             for i in range(6):
                 p.drawLine(QPointF(32, 32), QPointF(32 + 15 * math.cos(i * math.pi / 3), 32 + 15 * math.sin(i * math.pi / 3)))
 
 
 def verdict_chip(level: str) -> QLabel:
     txt = {"baixo": "Preço baixo", "normal": "Preço normal", "alto": "Preço alto", "curto": "Histórico curto"}.get(level, "")
-    col = {"baixo": "#7edca8", "normal": "#96b1b1", "alto": "#ff8f7a", "curto": "#96b1b1"}.get(level, "#96b1b1")
+    col = {"baixo": "#45c48a", "normal": "#818298", "alto": "#ff7a7a", "curto": "#818298"}.get(level, "#818298")
     lb = label(txt, None, 13, True)
     lb.setStyleSheet(f"color:{col}; border:1px solid {col}; border-radius:9px; padding:2px 8px;")
     return lb
@@ -542,6 +542,7 @@ class BuildPage(Page):
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.fill)
         self.count = label("", "dim", 14)
+        self.count.setWordWrap(True)
         self.lay.addWidget(self.count)
         self.list_box = QVBoxLayout()
         self.list_box.setSpacing(6)
@@ -722,10 +723,10 @@ class HistoryChart(QWidget):
             p.drawLine(QPointF(pad_l, y), QPointF(w - pad_r, y))
             p.drawText(QRectF(pad_l + 4, y - 16, 160, 14), Qt.AlignLeft, "mediana")
         poly = QPolygonF([pt(i, v) for i, v in enumerate(vals)])
-        p.setPen(QPen(ACCENT, 2))
+        p.setPen(QPen(ACCENT_HI, 2))
         p.drawPolyline(poly)
         last = pt(len(vals) - 1, vals[-1])
-        p.setBrush(ACCENT)
+        p.setBrush(ACCENT_HI)
         p.drawEllipse(last, 4, 4)
 
 
@@ -733,7 +734,7 @@ class PricesPage(Page):
     def __init__(self, win):
         super().__init__(win, "Preços", "Menor preço de cada peça, histórico e se está caro ou barato agora")
         disc = label(prices.DISCLOSURE, "warn", 14, False, wrap=True)
-        disc.setStyleSheet("border: 1px solid #6b7550; background: #1b3f45; border-radius: 14px; padding: 9px 14px; color: #f4e06a;")
+        disc.setStyleSheet("border: 1px solid #4d4326; background: #121223; border-radius: 6px; padding: 9px 14px; color: #e6b455;")
         self.lay.addWidget(disc)
         top = QHBoxLayout()
         self.status = label("", "muted", 14, wrap=True)
@@ -776,7 +777,7 @@ class PricesPage(Page):
             clear(self.detail)
 
     def part_row(self, cat, pid, pr):
-        c = Panel(radius=14)
+        c = Panel(radius=8)
         lay = QHBoxLayout(c)
         lay.setContentsMargins(12, 8, 14, 8)
         lay.setSpacing(14)
@@ -839,7 +840,7 @@ class PricesPage(Page):
             self.detail.addWidget(label("Dados do cache (sem conexão com o servidor agora).", "dim"))
         self.detail.addWidget(label("Onde comprar", "muted", 14, True))
         for k, o in enumerate(offers[:12]):
-            c = Panel(radius=14)
+            c = Panel(radius=8)
             lay = QHBoxLayout(c)
             lay.setContentsMargins(12, 6, 12, 6)
             lay.addWidget(label(o.get("store", "loja"), None, 14, True))
@@ -1141,7 +1142,7 @@ class UpgradePage(Page):
 
     def render_pc(self):
         clear(self.pc_box)
-        c = Panel(radius=14)
+        c = Panel(radius=8)
         c.set_border(ACCENT)
         lay = QVBoxLayout(c)
         lay.setContentsMargins(18, 12, 18, 14)
@@ -1197,7 +1198,7 @@ class UpgradePage(Page):
     # ---- sugestoes
     def sugg_card(self, sg: dict, platform: bool = False) -> Panel:
         d = core.db()
-        c = Panel(radius=14)
+        c = Panel(radius=8)
         lay = QHBoxLayout(c)
         lay.setContentsMargins(12, 8, 14, 8)
         lay.setSpacing(14)
@@ -1312,7 +1313,7 @@ class UpgradePage(Page):
         self.result = r
         clear(self.out)
         old = r["changed"]["old"]
-        c = Panel(radius=14)
+        c = Panel(radius=8)
         c.set_border(ACCENT)
         lay = QVBoxLayout(c)
         lay.setContentsMargins(18, 14, 18, 14)

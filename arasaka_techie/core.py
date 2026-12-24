@@ -1,5 +1,5 @@
 """
-Bancada: nucleo: base de pecas, compatibilidade, estimativa de FPS, airflow, fonte e upgrade.
+Montagem de PC: nucleo: base de pecas, compatibilidade, estimativa de FPS, airflow, fonte e upgrade.
 
 Tudo aqui e ESTIMATIVA feita com um modelo simples e documentado (veja README e MODELO abaixo).
 Nao le nada do sistema: so a base local em data/parts.json. Nao depende do Qt, para dar para testar.
@@ -29,7 +29,7 @@ import unicodedata
 from pathlib import Path
 
 APP_ID = "arasaka-techie"
-APP_NAME = "Bancada"
+APP_NAME = "Montagem de PC"
 VERSION = "1.3.1"
 
 HOME = Path.home()

@@ -1,4 +1,4 @@
-# Bancada
+# Montagem de PC
 
 Simulador de montagem de PC, para **Zorin OS e Ubuntu**. Escolha as peças passo a passo
 e veja o FPS esperado em jogos populares, o airflow do gabinete, as temperaturas, a fonte certa, quanto um
@@ -7,7 +7,7 @@ upgrade rende (com as trocas que ele obriga) e o preço de cada peça com histó
 Vai do PC de escritório de 2008 (Core 2 Quad, DDR3) e dos kits **Xeon X79/X99** ao topo de linha atual,
 passando por AMD FX/Phenom (AM3/AM3+), APUs FM2+ e as gerações Intel de LGA1155 em diante.
 
-> **Tudo é estimativa.** A Bancada usa um modelo simples (explicado abaixo) com pontuações relativas de
+> **Tudo é estimativa.** A Montagem de PC usa um modelo simples (explicado abaixo) com pontuações relativas de
 > desempenho, não medições. Serve para comparar montagens e entender gargalos, não para prever o FPS exato.
 
 ## Abas
@@ -27,7 +27,7 @@ A montagem fica salva em `~/.config/arasaka-techie/montagem.json`.
 tipo, tamanho, quantidade e velocidade configurada), `lsblk` (discos), `nvidia-smi` e `lspci` (placa de vídeo).
 O que não está na base (ex.: uma placa-mãe diferente) entra como peça "do seu PC", montada com o que foi lido.
 Fonte, gabinete e cooler o sistema não informa: ficam os da montagem atual. Se a memória estiver bem abaixo da
-velocidade normal do tipo, a Bancada avisa que ativar o EXPO/XMP na BIOS dá FPS de graça.
+velocidade normal do tipo, a Montagem de PC avisa que ativar o EXPO/XMP na BIOS dá FPS de graça.
 
 ## O modelo
 
@@ -66,7 +66,7 @@ o último cache. As fotos das peças são as que as lojas informam; sem foto, ap
 
 **Preço baixo/alto:** compara o menor preço de hoje com os menores preços diários dos últimos 90 dias. Baixo =
 entre os 25% dias mais baratos (ou a 2% do mínimo); alto = acima de 75% dos dias; com menos de 7 dias de
-histórico, "histórico curto". A aba avisa que os links são de afiliado (a Bancada pode receber comissão, sem
+histórico, "histórico curto". A aba avisa que os links são de afiliado (a Montagem de PC pode receber comissão, sem
 custo a mais para quem compra).
 
 ## Testes

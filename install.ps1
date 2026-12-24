@@ -1,5 +1,5 @@
 ﻿# ============================================================
-#   Bancada: instalador Windows
+#   Montagem de PC: instalador Windows
 #   Uso:  clique duas vezes em install.bat
 #         (ou: powershell -ExecutionPolicy Bypass -File install.ps1)
 # ============================================================
@@ -15,7 +15,7 @@ function Warn($t) { Write-Host "     !! $t" -ForegroundColor Yellow }
 $script:n = 1
 
 Write-Host ""
-Write-Host "   Bancada" -ForegroundColor Cyan
+Write-Host "   Montagem de PC" -ForegroundColor Cyan
 Write-Host "   Simulador de montagem de PC" -ForegroundColor DarkGray
 
 if (-not (Test-Path (Join-Path $Dir 'arasaka_techie\app.py'))) { throw "Arquivos do app nao encontrados em $Dir" }
@@ -79,8 +79,8 @@ if (-not ($up -split ';' | Where-Object { $_ -eq $Bin })) {
 
 # atalhos
 $ws = New-Object -ComObject WScript.Shell
-$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Bancada.lnk'
-$desk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Bancada.lnk'
+$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Montagem de PC (Central).lnk'
+$desk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Montagem de PC (Central).lnk'
 foreach ($d in @('Programs', 'Desktop')) {   # o atalho de antes do nome novo
     Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path ([Environment]::GetFolderPath($d)) 'Arasaka Techie.lnk')
 }
@@ -90,12 +90,12 @@ foreach ($lnk in @($menu, $desk)) {
     $s.Arguments = "`"$launch`""
     $s.WorkingDirectory = $env:USERPROFILE
     if (Test-Path $ico) { $s.IconLocation = $ico }
-    $s.Description = 'Bancada - Simulador de montagem de PC'
+    $s.Description = 'Montagem de PC - Simulador de montagem de PC'
     $s.Save()
 }
 Ok "atalhos no Menu Iniciar e na Area de Trabalho"
 
 Write-Host ""
 Write-Host " ■ Pronto" -ForegroundColor Cyan
-Write-Host "   Abra 'Bancada' no Menu Iniciar."
+Write-Host "   Abra 'Montagem de PC' no Menu Iniciar."
 Write-Host ""

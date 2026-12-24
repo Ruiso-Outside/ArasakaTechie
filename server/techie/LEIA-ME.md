@@ -1,8 +1,8 @@
-# Coletor de preços da Bancada
+# Coletor de preços da Montagem de PC
 
 Roda no seu site (ex.: `piphin.online/techie/`), uma vez por dia. Consulta as lojas pelos programas de afiliado,
 guarda o menor preço de cada peça por dia (o histórico) e entrega tudo para o app em `api.php`. Como o histórico
-fica no servidor, todo mundo que usa a Bancada vê o mesmo histórico desde o primeiro dia.
+fica no servidor, todo mundo que usa a Montagem de PC vê o mesmo histórico desde o primeiro dia.
 
 ## Lojas
 

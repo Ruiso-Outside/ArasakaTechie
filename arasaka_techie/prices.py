@@ -1,5 +1,5 @@
 """
-Bancada: precos: le o coletor do servidor (server/techie no piphin.online), guarda em cache e julga
+Montagem de PC: precos: le o coletor do servidor (server/techie no piphin.online), guarda em cache e julga
 se o preco de hoje esta alto ou baixo comparando com o historico.
 
 O app so LE. Quem consulta as lojas e guarda o historico e o coletor no servidor (uma vez por dia), entao
@@ -30,7 +30,7 @@ INDEX_TTL = 6 * 3600
 PART_TTL = 6 * 3600
 WINDOW_DAYS = 90
 MIN_POINTS = 7
-DISCLOSURE = ("Links de afiliado: se você comprar por eles, a Bancada pode receber uma comissão da loja, "
+DISCLOSURE = ("Links de afiliado: se você comprar por eles, a Montagem de PC pode receber uma comissão da loja, "
               "sem custo a mais para você. Preços e estoque mudam: confira na loja antes de comprar.")
 UA = f"ArasakaTechie/{VERSION}"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.\-]{0,63}$")

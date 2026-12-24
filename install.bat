@@ -1,4 +1,4 @@
 @echo off
-rem Bancada: instalador Windows (duplo clique)
+rem Montagem de PC: instalador Windows (duplo clique)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" %*
 pause

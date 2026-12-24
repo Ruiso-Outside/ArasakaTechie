@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#   Bancada: instalador (Zorin OS / Ubuntu / Debian)
+#   Montagem de PC: instalador (Zorin OS / Ubuntu / Debian)
 #   Simulador de montagem de PC: desempenho em jogos, airflow, fonte e upgrade
 #
 #   Uso:  ./install.sh [-y]        (NAO rode com sudo)
@@ -22,7 +22,7 @@ for a in "$@"; do
   esac
 done
 
-R=$'\e[38;2;143;217;176m'; RH=$'\e[38;2;255;143;122m'; W=$'\e[38;2;251;241;223m'; G=$'\e[38;2;150;177;177m'; B=$'\e[1m'; N=$'\e[0m'
+R=$'\e[38;2;163;166;255m'; RH=$'\e[38;2;255;122;122m'; W=$'\e[38;2;241;241;246m'; G=$'\e[38;2;129;130;152m'; B=$'\e[1m'; N=$'\e[0m'
 STEP=0
 step() { STEP=$((STEP + 1)); printf '\n%s%s[%02d]%s %s%s%s\n' "$R" "$B" "$STEP" "$N" "$W$B" "$*" "$N"; }
 ok()   { printf '     %s■%s %s\n' "$R" "$N" "$*"; }
@@ -30,7 +30,7 @@ info() { printf '     %s›%s %s\n' "$R" "$N" "$*"; }
 warn() { printf '     %s!! %s%s\n' "$RH" "$*" "$N"; }
 die()  { printf '\n%s!! %s%s\n' "$RH" "$*" "$N"; exit 1; }
 
-printf '\n%s%s   Bancada%s\n' "$R" "$B" "$N"
+printf '\n%s%s   Montagem de PC%s\n' "$R" "$B" "$N"
 printf '   %sSimulador de montagem de PC%s\n' "$G" "$N"
 
 [ "$EUID" -eq 0 ] && die "Rode como seu usuario normal (sem sudo): ./install.sh"
@@ -69,7 +69,7 @@ cp -r "$DIR/arasaka_techie" "$DATA/app/"
 find "$DATA/app" -name '__pycache__' -prune -exec rm -rf {} +
 cat > "$BIN/$APP_ID" <<EOS
 #!/bin/sh
-# Bancada launcher
+# Montagem de PC launcher
 export PYTHONPATH="$DATA/app\${PYTHONPATH:+:\$PYTHONPATH}"
 exec "$DATA/venv/bin/python" -m arasaka_techie "\$@"
 EOS
@@ -88,7 +88,7 @@ done
 cat > "$APPS/$APP_ID.desktop" <<EOS
 [Desktop Entry]
 Type=Application
-Name=Bancada
+Name=Montagem de PC
 GenericName=Simulador de montagem de PC
 Comment=Monte um PC, veja o FPS esperado, o airflow do gabinete e simule upgrades
 Exec="$BIN/$APP_ID"
@@ -100,8 +100,8 @@ StartupWMClass=$APP_ID
 EOS
 update-desktop-database -q "$APPS" 2>/dev/null
 gtk-update-icon-cache -q -t "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor" 2>/dev/null
-ok "atalho no menu: Bancada"
+ok "atalho no menu: Montagem de PC"
 
 
 printf '\n%s%s ■ Pronto%s\n' "$R" "$B" "$N"
-printf '   %sAbra "Bancada" no menu (ou rode: arasaka-techie).%s\n\n' "$W" "$N"
+printf '   %sAbra "Montagem de PC" no menu (ou rode: arasaka-techie).%s\n\n' "$W" "$N"

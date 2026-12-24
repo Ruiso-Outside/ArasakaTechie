@@ -1,4 +1,4 @@
-"""Bancada: ponto de entrada:  arasaka-techie"""
+"""Montagem de PC: ponto de entrada:  arasaka-techie"""
 import sys
 
 from .app import main
