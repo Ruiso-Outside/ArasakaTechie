@@ -263,7 +263,7 @@ assert "laminar-rm1" not in coolers and "ak400" in coolers
 
 # ---------------------------------------------------------------- relatorio e salvar
 r = C.report(C.from_preset("medio"))
-for s in ("ESTIMATIVA", "DESEMPENHO ESPERADO", "AIRFLOW", "CONSUMO E FONTE", "AVISOS", "Cyberpunk 2077"):
+for s in ("ESTIMATIVA", "Desempenho esperado", "Ventilação e temperaturas", "Consumo e fonte", "Avisos", "Cyberpunk 2077"):
     assert s in r, s
 b = C.from_preset("topo")
 b["ambient"] = 31

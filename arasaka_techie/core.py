@@ -1,5 +1,5 @@
 """
-ARASAKA TECHIE // nucleo: base de pecas, compatibilidade, estimativa de FPS, airflow, fonte e upgrade.
+Bancada: nucleo: base de pecas, compatibilidade, estimativa de FPS, airflow, fonte e upgrade.
 
 Tudo aqui e ESTIMATIVA feita com um modelo simples e documentado (veja README e MODELO abaixo).
 Nao le nada do sistema: so a base local em data/parts.json. Nao depende do Qt, para dar para testar.
@@ -29,7 +29,7 @@ import unicodedata
 from pathlib import Path
 
 APP_ID = "arasaka-techie"
-APP_NAME = "ARASAKA TECHIE"
+APP_NAME = "Bancada"
 VERSION = "1.3.1"
 
 HOME = Path.home()
@@ -795,17 +795,17 @@ def next_step(b: dict, after: str | None = None) -> str | None:
 def report(b: dict, d: DB | None = None) -> str:
     d = d or db()
     res, q = b.get("res", "1440p"), b.get("quality", "alto")
-    L = [f"{APP_NAME} // RELATÓRIO DA MONTAGEM", "Tudo aqui é ESTIMATIVA de um modelo simples (veja o README), não medição.", ""]
-    L.append("PEÇAS")
+    L = [f"{APP_NAME}: relatório da montagem", "Tudo aqui é ESTIMATIVA de um modelo simples (veja o README), não medição.", ""]
+    L.append("Peças")
     for c in CATS:
         L.append(f"  {CAT_NAME[c]:<24} {part_name(b, c, d=d) if b['parts'].get(c) else ('(vídeo integrado)' if c == 'gpu' else '—')}")
     rows = estimate_all(b, res, q, d)
-    L += ["", f"DESEMPENHO ESPERADO · {res} · qualidade {QUALITY_NAME[q].lower()}"]
+    L += ["", f"Desempenho esperado · {res} · qualidade {QUALITY_NAME[q].lower()}"]
     for g, e in rows:
         L.append(f"  {g['name']:<32} {e['fps']:>4} FPS  (1% low ~{e['low']})  limita: {e['limit']}" + ("  · falta VRAM" if e["vram_short"] else ""))
     L.append("  " + bottleneck_summary(rows))
     air, full = airflow(b, d), airflow(b, d, full_load=True)
-    L += ["", "AIRFLOW E TEMPERATURAS"]
+    L += ["", "Ventilação e temperaturas"]
     fans = [f"{POS_NAME[p]} {f['count']}x{f['size']} mm " + ("entrada" if f["dir"] == "in" else "saída") for p, f in b["fans"].items()]
     L.append(f"  Fans: {', '.join(fans) or 'nenhum'}")
     L.append(f"  Entrada {air['intake']} CFM · saída {air['exhaust']} CFM · pressão {air['pressure']} · fluxo útil ~{air['flow']} CFM")
@@ -817,7 +817,7 @@ def report(b: dict, d: DB | None = None) -> str:
         L.append(f"  Placa de vídeo: ~{air['gpu']} °C jogando")
     pw = power(b, d)
     psu = part(b, "psu", d)
-    L += ["", "CONSUMO E FONTE"]
+    L += ["", "Consumo e fonte"]
     L.append(f"  Jogando ~{pw['game']} W (~{pw['wall_game']} W na tomada) · pico ~{pw['peak']} W")
     L.append(f"  Fonte recomendada: {pw['recommended']} W" + (f" · escolhida: {psu['watts']} W ({psu['rating']}), {pw['load_pct']}% de carga jogando" if psu else ""))
     st = part(b, "storage", d)
@@ -825,7 +825,7 @@ def report(b: dict, d: DB | None = None) -> str:
         f = LOAD_FACTOR[st["kind"]]
         L.append(f"  Carregamento: {'referência (NVMe)' if f == 1 else f'~{round((f - 1) * 100)}% mais lento que um NVMe'}")
     iss = check(b, d)
-    L += ["", "AVISOS"]
+    L += ["", "Avisos"]
     L += [f"  [{i['level'].upper()}] {i['text']}" for i in iss] or ["  Nenhum: tudo compatível."]
     return "\n".join(L) + "\n"
 

@@ -1,25 +1,25 @@
-# ARASAKA TECHIE
+# Bancada
 
-Simulador de montagem de PC com o visual da Arasaka, para **Zorin OS e Ubuntu**. Escolha as peças passo a passo
+Simulador de montagem de PC, para **Zorin OS e Ubuntu**. Escolha as peças passo a passo
 e veja o FPS esperado em jogos populares, o airflow do gabinete, as temperaturas, a fonte certa, quanto um
 upgrade rende (com as trocas que ele obriga) e o preço de cada peça com histórico e o link da loja mais barata.
 
 Vai do PC de escritório de 2008 (Core 2 Quad, DDR3) e dos kits **Xeon X79/X99** ao topo de linha atual,
 passando por AMD FX/Phenom (AM3/AM3+), APUs FM2+ e as gerações Intel de LGA1155 em diante.
 
-> **Tudo é estimativa.** O Techie usa um modelo simples (explicado abaixo) com pontuações relativas de
+> **Tudo é estimativa.** A Bancada usa um modelo simples (explicado abaixo) com pontuações relativas de
 > desempenho, não medições. Serve para comparar montagens e entender gargalos, não para prever o FPS exato.
 
 ## Abas
 
 | Aba | O que tem |
 |---|---|
-| **01 Montagem** | Escolha **passo a passo** (processador → placa-mãe → memória → cooler → vídeo → gabinete → fonte → disco): cada passo só mostra o que encaixa no que já foi escolhido, com **busca** (`xeon`, `am3`, `lga1155`, `rtx 3060`, `ddr3`, `16gb`...), foto e preço. Trocar de plataforma desmarca o que deixou de servir. Modelos prontos: entrada, intermediário, topo, kit Xeon X99, PC antigo e AMD FX. Confere soquete (inclusive AM3 em placa AM3+ e LGA1151 de 6ª/7ª × 8ª/9ª geração), DDR3/DDR4/DDR5, memória de servidor ECC REG, slots e limite de RAM, tamanho da placa-mãe, comprimento da GPU, altura do cooler ou radiador, formato e potência da fonte, e avisa de processador sem AVX ou com poucos núcleos |
-| **02 Desempenho** | FPS e 1% low em 20 jogos, por resolução (1080p, 1440p, 4K) e qualidade (baixo a ultra), quem limita (CPU ou GPU), o tamanho do gargalo e avisos de falta de VRAM |
-| **03 Airflow** | Fans em cada posição (frente, topo, traseira, fundo, lateral), com quantidade, tamanho (80, 92, 120, 140 ou 200 mm, conforme o gabinete) e direção. Mostra pressão positiva/negativa, fluxo, ar interno, temperatura da CPU (jogando e em carga total) e da GPU, e um diagrama do gabinete. Com water cooler, escolhe onde fica o radiador |
-| **04 Upgrade** | **Lê as peças deste PC** (processador, placa-mãe, memória com a velocidade real, discos e placa de vídeo, sem precisar de senha) e, com um clique, usa como montagem atual. Sugere **upgrades reais na mesma plataforma** (mesmo soquete e mesma memória): placa de vídeo, processador que serve na placa-mãe atual, memória (dual channel, mais GB), cooler e SSD, em níveis (passo pequeno, equilibrado, máximo e o melhor custo-benefício quando há preço), com o ganho de FPS, o custo e as trocas obrigatórias (ex.: fonte maior). O botão **Sugerir troca de plataforma** mostra processador + placa-mãe + memória de uma plataforma mais nova em três níveis, e avisa quando a placa de vídeo limita e a troca rende pouco agora. **Simular outra peça** continua para qualquer troca |
-| **05 Preços** | Menor preço de cada peça hoje e a loja, total da montagem, **histórico** (gráfico de 90+ dias) e se o preço está **baixo, normal ou alto** para o histórico. Botão **Comprar** com o link de afiliado da loja mais barata. A aba Upgrade mostra o custo estimado do upgrade |
-| **06 Relatório** | Peças, desempenho, temperaturas, consumo, fonte recomendada, preços e avisos num texto só, para copiar ou salvar em .txt |
+| **Montagem** | Escolha **passo a passo** (processador → placa-mãe → memória → cooler → vídeo → gabinete → fonte → disco): cada passo só mostra o que encaixa no que já foi escolhido, com **busca** (`xeon`, `am3`, `lga1155`, `rtx 3060`, `ddr3`, `16gb`...), foto e preço. Trocar de plataforma desmarca o que deixou de servir. Modelos prontos: entrada, intermediário, topo, kit Xeon X99, PC antigo e AMD FX. Confere soquete (inclusive AM3 em placa AM3+ e LGA1151 de 6ª/7ª × 8ª/9ª geração), DDR3/DDR4/DDR5, memória de servidor ECC REG, slots e limite de RAM, tamanho da placa-mãe, comprimento da GPU, altura do cooler ou radiador, formato e potência da fonte, e avisa de processador sem AVX ou com poucos núcleos |
+| **Desempenho** | FPS e 1% low em 20 jogos, por resolução (1080p, 1440p, 4K) e qualidade (baixo a ultra), quem limita (CPU ou GPU), o tamanho do gargalo e avisos de falta de VRAM |
+| **Airflow** | Fans em cada posição (frente, topo, traseira, fundo, lateral), com quantidade, tamanho (80, 92, 120, 140 ou 200 mm, conforme o gabinete) e direção. Mostra pressão positiva/negativa, fluxo, ar interno, temperatura da CPU (jogando e em carga total) e da GPU, e um diagrama do gabinete. Com water cooler, escolhe onde fica o radiador |
+| **Upgrade** | **Lê as peças deste PC** (processador, placa-mãe, memória com a velocidade real, discos e placa de vídeo, sem precisar de senha) e, com um clique, usa como montagem atual. Sugere **upgrades reais na mesma plataforma** (mesmo soquete e mesma memória): placa de vídeo, processador que serve na placa-mãe atual, memória (dual channel, mais GB), cooler e SSD, em níveis (passo pequeno, equilibrado, máximo e o melhor custo-benefício quando há preço), com o ganho de FPS, o custo e as trocas obrigatórias (ex.: fonte maior). O botão **Sugerir troca de plataforma** mostra processador + placa-mãe + memória de uma plataforma mais nova em três níveis, e avisa quando a placa de vídeo limita e a troca rende pouco agora. **Simular outra peça** continua para qualquer troca |
+| **Preços** | Menor preço de cada peça hoje e a loja, total da montagem, **histórico** (gráfico de 90+ dias) e se o preço está **baixo, normal ou alto** para o histórico. Botão **Comprar** com o link de afiliado da loja mais barata. A aba Upgrade mostra o custo estimado do upgrade |
+| **Relatório** | Peças, desempenho, temperaturas, consumo, fonte recomendada, preços e avisos num texto só, para copiar ou salvar em .txt |
 
 A montagem fica salva em `~/.config/arasaka-techie/montagem.json`.
 
@@ -27,7 +27,7 @@ A montagem fica salva em `~/.config/arasaka-techie/montagem.json`.
 tipo, tamanho, quantidade e velocidade configurada), `lsblk` (discos), `nvidia-smi` e `lspci` (placa de vídeo).
 O que não está na base (ex.: uma placa-mãe diferente) entra como peça "do seu PC", montada com o que foi lido.
 Fonte, gabinete e cooler o sistema não informa: ficam os da montagem atual. Se a memória estiver bem abaixo da
-velocidade normal do tipo, o Techie avisa que ativar o EXPO/XMP na BIOS dá FPS de graça.
+velocidade normal do tipo, a Bancada avisa que ativar o EXPO/XMP na BIOS dá FPS de graça.
 
 ## O modelo
 
@@ -66,7 +66,7 @@ o último cache. As fotos das peças são as que as lojas informam; sem foto, ap
 
 **Preço baixo/alto:** compara o menor preço de hoje com os menores preços diários dos últimos 90 dias. Baixo =
 entre os 25% dias mais baratos (ou a 2% do mínimo); alto = acima de 75% dos dias; com menos de 7 dias de
-histórico, "histórico curto". A aba avisa que os links são de afiliado (o Techie pode receber comissão, sem
+histórico, "histórico curto". A aba avisa que os links são de afiliado (a Bancada pode receber comissão, sem
 custo a mais para quem compra).
 
 ## Testes
@@ -80,7 +80,7 @@ php tests/test_coletor.php
 
 ## Instalar
 
-Pela **Arasaka Central** (Loja → Apps), ou:
+Pela **Central** (Loja → Apps), ou:
 
 ```bash
 ./install.sh
@@ -88,12 +88,3 @@ Pela **Arasaka Central** (Loja → Apps), ou:
 
 Rode **sem sudo**. Para remover: `./uninstall.sh`.
 
----
-
-Arasaka é marca da CD PROJEKT RED (projeto de fã, sem fins comerciais). Os nomes de peças e jogos são de
-seus fabricantes e estúdios. A fonte `cedge1` usa a licença FontStruct Non-Commercial.
-
-### Windows 10/11
-
-Pela **Arasaka Central** (Loja → Apps), ou extraia o `ArasakaTechie-vX.Y.Z-windows.zip` e dê dois cliques em **`install.bat`**. O instalador instala o Python 3.12 pelo winget (se ainda não houver), cria os atalhos no Menu Iniciar e na Área de Trabalho e o comando `arasaka-techie`. Não precisa de administrador. No Windows as peças do seu PC são lidas pelo WMI (processador, placa-mãe, memória, discos e placa de vídeo, com a VRAM da NVIDIA pelo nvidia-smi).
-Para remover: `powershell -ExecutionPolicy Bypass -File uninstall.ps1` (os seus dados são mantidos).

@@ -1,5 +1,5 @@
 """
-ARASAKA TECHIE // le as pecas do PC (sem root) e casa com a base de pecas.
+Bancada: le as pecas do PC (sem root) e casa com a base de pecas.
 
 Fontes (Linux): /proc/cpuinfo, /sys/class/dmi/id (placa-mae), udev (pentes de memoria: tipo, tamanho e
 velocidade configurada), lsblk (discos), nvidia-smi e lspci (placa de video). No Windows: WMI/CIM
